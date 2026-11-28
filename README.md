@@ -1,7 +1,7 @@
 ## About Vesa
 - Vesa is Discord bot, that uses local LLMs to chat and talk with you
 
-![alt text](https://github.com/shuqite/Vesa/blob/main/src/Images/Screenshot_20261128_233311.png?raw=true)
+![alt text](https://github.com/shuqite/Vesa/blob/main/src/Images/image1.png?raw=true)
 
 ## Installation guide
 1. Copy .env.example to .env and fill it with your parameters
