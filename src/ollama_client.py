@@ -18,7 +18,7 @@ class OllamaClient:
         self.client = AsyncClient(host=settings.ollama.url)
 
     async def generate_response(self, msg:dict, think:bool, translate:bool) -> str:
-        logger.info(f"role: {self.vesa_role} model: {self.vesa_model}")
+        logger.info(f"role: {settings.ollama.llm_prompt} model: {self.vesa_model}")
 
         try:
             response = await self.client.chat(
@@ -29,9 +29,9 @@ class OllamaClient:
                 ],
                 think = think
             )
-            result: str = str(response.message.content)
-            if translate == True:
-                result = await translate_response(result)
+            result = str(response.message.content)
+            if translate:
+                result = await translate_response(str(response.message.content))
             return result
         except Exception as e:
             logger.error(f"OLLAMA ERROR: {e}")

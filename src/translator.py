@@ -25,15 +25,23 @@ __response_translator = LibreTranslator(
 )
 
 async def translate_prompt(prompt: str) -> str:
-    translated = await to_thread(
-        __prompt_translator.translate, prompt
-    )
-    logger.info(f"Translated prompt: {translated}")
-    return translated
+    try:
+        translated = await to_thread(
+            __prompt_translator.translate, prompt
+        )
+        logger.info(f"Translated prompt: {translated}")
+        return translated
+    except Exception as e:
+        logger.warning(f"Error during translating prompt: {e}")
+        return "Error at LibreTranslate. Check logs"
 
 async def translate_response(response: str) -> str:
-    translated = await to_thread(
-        __response_translator.translate, response
-    )
-    logger.info(f"response: {response}, translated response: {translated}")
-    return translated
+    try:
+        translated = await to_thread(
+            __response_translator.translate, response
+        )
+        logger.info(f"response: {response}, translated response: {translated}")
+        return translated
+    except Exception as e:
+        logger.warning(f"Error during translating response: {e}")
+        return "Error at LibreTranslate. Check logs"
