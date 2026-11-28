@@ -1,7 +1,7 @@
-### Use this repo while vesa-core and vesa-discord-module are not developed
-
 ## About Vesa
-Vesa is Discord bot, that uses local LLMs to chat and talk with you
+- Vesa is Discord bot, that uses local LLMs to chat and talk with you
+
+![alt text](https://github.com/shuqite/Vesa/blob/main/src/Images/Screenshot_20261128_233311.png?raw=true)
 
 ## Installation guide
 1. Copy .env.example to .env and fill it with your parameters
