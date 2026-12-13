@@ -12,6 +12,8 @@ services:
       - ./.env:/app/.env
       - ./Images:/app/Images
     restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:172.18.0.1"
   libretranslate:
     container_name: libretranslate
     image: libretranslate/libretranslate:latest

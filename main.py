@@ -5,10 +5,10 @@ import disnake
 from disnake.ext import commands
 
 from src.config import settings
-from src.ollama_client import OllamaClient
+from src.openai_client import OpenaiClient
 from src.translator import translate_prompt
 
-ollama_client = OllamaClient()
+openai_client = OpenaiClient()
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
@@ -32,7 +32,7 @@ async def get_image(ctx):
 
 class Flags(commands.FlagConverter, prefix="--", delimiter=" "):
     translate: bool = commands.flag(aliases=["tr"],default=settings.translator.status)
-    think: bool = commands.flag(aliases=["th"],default=settings.ollama.think)
+    think: bool = commands.flag(aliases=["th"],default=settings.openai.think)
 
 @bot.command()
 async def chat(ctx: commands.Context, *, flags: Flags):
@@ -62,7 +62,7 @@ async def chat(ctx: commands.Context, *, flags: Flags):
 
     # generate response and give it out with ctx.typing()
     async with ctx.typing():
-        response = await ollama_client.generate_response(
+        response = await openai_client.generate_response(
             msg=message,
             think=flags.think,
             translate=flags.translate

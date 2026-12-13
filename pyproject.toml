@@ -10,8 +10,8 @@ requires-python = ">=3.12, <4.0"
 
 [tool.poetry.dependencies]
 disnake = "^2.12.2"
-ollama = "^0.6.3"
 pynacl = "^1.6.2"
 dave-py = "^1.1.0"
 deep-translator = "^1.11.4"
 python-dotenv = "^1.2.4"
+openai = "^3.68.0"

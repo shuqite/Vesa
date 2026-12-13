@@ -6,15 +6,13 @@
 ## Installation guide
 1. Copy .env.example to .env and fill it with your parameters
 2. ```bash
-   ollama serve 
-   ollama pull picked_model_here
    docker compose build
    docker compose up (-d optionally)
    ```
 
 ### Dependencies:
 - Docker Compose
-- Ollama
+- Openai-based client
 - Discord bot API
 
 

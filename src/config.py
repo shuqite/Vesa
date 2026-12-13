@@ -11,10 +11,11 @@ class DiscordConfig:
     token: str = os.getenv("DISCORD_TOKEN", "")
 
 @dataclass(frozen=True)
-class OllamaConfig:
+class OpenaiConfig:
     model: str = os.getenv("LLM","")
+    api_key: str = os.getenv("API_KEY","")
     llm_prompt: str = os.getenv("MAIN_PROMPT","")
-    url: str = os.getenv("OLLAMA_URL","")
+    url: str = os.getenv("OPENAI_URL","")
     think: bool = os.getenv("THINK","").lower() in ("yes","y","true")
 
 @dataclass(frozen=True)
@@ -26,7 +27,7 @@ class TranslateConfig:
 @dataclass(frozen=True)
 class Config:
     discord: DiscordConfig = DiscordConfig()
-    ollama: OllamaConfig = OllamaConfig()
+    openai: OpenaiConfig = OpenaiConfig()
     translator: TranslateConfig = TranslateConfig()
 
 settings = Config()

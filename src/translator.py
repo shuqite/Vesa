@@ -29,7 +29,7 @@ async def translate_prompt(prompt: str) -> str:
         translated = await to_thread(
             __prompt_translator.translate, prompt
         )
-        logger.info(f"Translated prompt: {translated}")
+        logger.info(f"prompt: {prompt}, translated prompt: {translated}")
         return translated
     except Exception as e:
         logger.warning(f"Error during translating prompt: {e}")
