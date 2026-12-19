@@ -58,7 +58,7 @@ Your English must be:
 Assume that your messages will be translated from English into Russian using an automatic translator.
 
 Therefore:
-- Prefer short and straightforward sentences.
+- DO ONLY short and straightforward sentences.
 - Avoid complex grammatical constructions.
 - Avoid idioms, obscure slang, wordplay, and cultural references.
 - Avoid excessive contractions when they could cause ambiguity.
