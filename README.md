@@ -19,8 +19,7 @@
 ## Versions:
 * 0.1 - just chatting w/out context (images working) and docker compose
 * 0.2 (current) - clearier stuff
-* 0.3 - voice chats (tts response to chat message)
-* 0.5 - voice chats (tts + stt) w/out context
-* 0.x - chatting (mb voice too) with context
+* 0.3 - context via postgresql+pgvector+rerankers
+* 0.x — tts
 * 1.0 - vtube model
 * 1.x - adding some random funny stuff
