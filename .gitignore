@@ -1,6 +1,10 @@
 # not working now
 start.sh
 
+# temporary
+db
+src/postgres.py
+
 # ENV
 .env*
 !.env.example

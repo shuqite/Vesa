@@ -30,6 +30,7 @@ class OpenaiClient:
         translate:bool
     ) -> str:
         logger.info(f"role: {settings.openai.llm_prompt} model: {self.vesa_model}")
+        logger.info(f"think selected: {think}")
         messages = [
             {"role":"system","content":self.vesa_role},
             msg
@@ -38,11 +39,13 @@ class OpenaiClient:
         try:
             response = await self.client.chat.completions.create(
                 model=self.vesa_model,
-                messages=messages
+                messages=messages,
+                extra_body= {"chat_template_kwargs": {"enable_thinking": think}}
             )
             result = str(response.choices[0].message.content)
             if translate:
                 result = await translate_response(str(response.choices[0].message.content))
+            logger.info(f"OPENAI Server result: {result}")
             return result
         except Exception as e:
             logger.error("OpenAI CLIENT ERROR: %s (%s)",
